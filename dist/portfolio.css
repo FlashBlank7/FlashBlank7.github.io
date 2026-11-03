@@ -1,0 +1,42 @@
+/* Research page refinements; the opening and creative work keep their own layouts. */
+.case-page main{max-width:1000px}
+.case-back{display:inline-block;margin-bottom:38px}
+.case-page h1{font-size:clamp(30px,4vw,52px);margin-bottom:24px}
+.case-page main>p:not(.eyebrow){max-width:760px;color:var(--muted);line-height:1.9}
+.case-page .prose{font-family:inherit;font-size:16px;line-height:1.95;margin-top:48px;max-width:850px}
+.case-page .prose h2{font-size:24px;font-weight:400;margin:48px 0 18px;color:var(--text)}
+.case-page .prose p,.case-page .prose li{color:var(--muted)}
+.case-page .prose strong{color:var(--text);font-weight:500}
+.case-page .prose ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;counter-reset:step;margin:26px 0}
+.case-page .prose ol li{counter-increment:step;border:1px solid var(--line);padding:22px;font-size:14px;background:linear-gradient(135deg,#cfb0ed09,transparent)}
+.case-page .prose ol li:before{content:counter(step,decimal-leading-zero);display:block;font:12px monospace;color:var(--accent);margin-bottom:12px}
+.case-source{margin-top:42px;padding-top:28px;border-top:1px solid var(--line)}
+.localized-body[lang=en]{display:none}
+html:lang(en) .localized-body[lang=zh-CN]{display:none}
+html:lang(en) .localized-body[lang=en]{display:block}
+@media(max-width:560px){.case-page .prose ol{grid-template-columns:1fr}.case-page .prose{font-size:15px}.case-page .prose h2{font-size:22px}}
+.portfolio-page .page-heading{margin-bottom:30px}
+.portfolio-page .research-intro{max-width:850px;margin-bottom:56px}
+.portfolio-page .research-intro .statement{font-size:clamp(20px,2.4vw,28px);line-height:1.6}
+.portfolio-page .research-intro p:not(.statement){color:var(--muted);font-size:14px;max-width:660px}
+.portfolio-page .research-intro .button-link{margin-top:8px}
+.portfolio-page .about-grid{gap:50px;grid-template-columns:1fr 2fr;margin-bottom:52px}
+.portfolio-page .about-grid p{line-height:1.95}
+.project-index-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-bottom:18px;padding-bottom:26px;border-bottom:1px solid var(--line)}
+.project-index-nav a{font-size:12px;color:var(--muted);padding:5px 0;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:5px}
+.project-index-nav a:hover{color:var(--accent)}
+.portfolio-page .project{padding:38px 0;scroll-margin-top:24px}
+.portfolio-page .project:target{background:linear-gradient(90deg,#cfb0ed0b,transparent);border-bottom-color:var(--accent)}
+.portfolio-page .project h2{font-size:clamp(23px,2.8vw,32px);line-height:1.4}
+.portfolio-page .project p:not(.meta){line-height:1.95;max-width:800px}
+.portfolio-page .project small{display:block;color:var(--muted);font-size:11px;margin-top:18px}
+.portfolio-page .project .tags{margin:20px 0}
+.portfolio-page .project .text-link{display:inline-block;min-height:32px}
+@media(max-width:760px){
+  .portfolio-page .about-grid{grid-template-columns:1fr;gap:18px;padding:28px 0}
+  .portfolio-page .research-intro{padding-left:18px;margin-bottom:38px}
+  .portfolio-page .project{grid-template-columns:24px minmax(0,1fr);gap:12px;padding:28px 0}
+  .portfolio-page .site-nav{flex-wrap:wrap;gap:12px}
+  .portfolio-page .site-nav nav{order:3;width:100%;margin-left:0;gap:10px 20px}
+  .portfolio-page .project-index-nav{gap:6px 16px}
+}

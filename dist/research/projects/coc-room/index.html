@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title data-copy-zh="CoC Room · FlashBlank7" data-copy-en="CoC Room · FlashBlank7" translate="no">CoC Room · FlashBlank7</title><link rel="stylesheet" href="/content.css"><link rel="stylesheet" href="/i18n.css"><script type="module" src="/i18n.js"></script><link rel="stylesheet" href="/portfolio.css"><link rel="stylesheet" href="/site-theme.css"><script type="module" src="/site-settings.js"></script></head><body class="content-page case-page"><a class="skip-link" href="#content">跳到内容</a><header class="site-nav"><a class="brand" href="/">F/B7</a><nav><a href="/research/" aria-current="page"><span data-copy-zh="研究与项目" data-copy-en="Research &amp; projects" translate="no">研究与项目</span></a><a href="/library/"><span data-copy-zh="小说与世界" data-copy-en="Stories &amp; worlds" translate="no">小说与世界</span></a><a href="/music/"><span data-copy-zh="音乐" data-copy-en="Music" translate="no">音乐</span></a><a href="/blog/"><span data-copy-zh="随记" data-copy-en="Journal" translate="no">随记</span></a></nav></header><main id="content"><a class="case-back text-link" href="/research/#project-coc-room"><span data-copy-zh="← 研究与项目" data-copy-en="← Research &amp; projects" translate="no">← 研究与项目</span></a><p class="eyebrow">TABLETOP RPG / EARLY DEVELOPMENT</p><h1 data-copy-zh="CoC Room" data-copy-en="CoC Room" translate="no">CoC Room</h1><p data-copy-zh="面向 CoC 跑团的本地优先桌面应用。把模组文档中的人物、场景和线索提取为结构化资料，先审阅再使用；房间通过 P2P 连接，支持中继回退和本机记录。仍处于早期开发阶段，需要自行配置服务。" data-copy-en="A local-first desktop app for Call of Cthulhu tabletop games. It extracts characters, scenes and clues from scenario documents into structured material for review before use. Rooms use P2P connections with relay fallback and local records. An early development build requiring service setup." translate="no">面向 CoC 跑团的本地优先桌面应用。把模组文档中的人物、场景和线索提取为结构化资料，先审阅再使用；房间通过 P2P 连接，支持中继回退和本机记录。仍处于早期开发阶段，需要自行配置服务。</p><div class="prose localized-body" lang="zh-CN" data-original="" translate="no"><h2>从模组文档到跑团资料</h2><p>长篇模组里的角色、地点和线索往往散落在不同章节。CoC Room 把整理资料和开团放在同一个本地应用中：模型协助提取，主持人检查和裁定。</p>
+<h2>一份文档如何进入房间</h2><ol>
+<li><strong>导入原文</strong>：输入文本或文档；扫描页先转写。</li>
+<li><strong>结构化提取</strong>：整理人物、场景、线索及其关系，检查结构与引用。</li>
+<li><strong>人工审阅</strong>：检查并修改资料，再保存或带入房间。</li>
+<li><strong>按需补充</strong>：生成主持参考；停止或失败时保留已完成内容。</li>
+</ol>
+<h2>设计取舍</h2><p><strong>基础资料先可用。</strong> 跑团辅助是默认模式，主持参考按需补充。补充任务失败不会让已提取的基础资料失效，也不需要重新生成已有的人物和场景。</p>
+<p><strong>模型整理，主持人裁定。</strong> 结构校验不能证明内容正确。原文依据、建议和不确定处需要区分，最终仍由主持人核对。完整语义审查保留为显式启用的诊断功能，不是默认流程。</p>
+<p><strong>房主排序，本机留存。</strong> 房主维护连续的房间事件序列。连接优先走 WebRTC，失败时可回退到中继；客户端只保存自己收到的可见记录。断线后的补发和幂等写入用于处理重复事件。</p>
+<h2>实现涉及什么</h2><p>桌面界面使用 React / TypeScript 与 Tauri，本机记录使用 SQLite。Python / LangGraph 侧负责文档整理工作流，Cloudflare Worker / Durable Objects 承担信令与临时中继。</p>
+<h2>当前边界</h2><ul>
+<li>仍是早期开发版，协议与资料格式可能变化，服务需要自行配置。</li>
+<li>人工修订过的试用资料不能作为模型自动生成质量的证明。</li>
+<li>历史完整审查流程的质量报告，不能直接代表当前默认简化流程。</li>
+</ul>
+</div><div class="prose localized-body" lang="en" data-original="" translate="no"><h2>From scenario documents to session material</h2><p>Characters, locations and clues are often scattered across a long tabletop RPG scenario. CoC Room brings preparation and play into one local application: a model helps extract material, while the game master reviews it and makes decisions.</p>
+<h2>How a document reaches a room</h2><ol>
+<li><strong>Import the source</strong>: accept text or documents; transcribe scanned pages first.</li>
+<li><strong>Extract structure</strong>: organize characters, scenes, clues and relationships, then check structure and references.</li>
+<li><strong>Review the material</strong>: inspect and edit it before saving or using it in a room.</li>
+<li><strong>Add guidance if needed</strong>: generate hosting notes, keeping completed work if the task stops or fails.</li>
+</ol>
+<h2>Design decisions</h2><p><strong>Make the core material usable first.</strong> Basic extraction is the default; hosting guidance is optional. A failed guidance task does not invalidate extracted material or require existing characters and scenes to be generated again.</p>
+<p><strong>The model organizes; the game master decides.</strong> Schema validation does not establish factual accuracy. Source evidence, suggestions and uncertainty need to remain distinguishable. Full semantic review is an explicitly enabled diagnostic feature, not the default workflow.</p>
+<p><strong>The host orders events; clients keep local records.</strong> The host maintains a continuous room event sequence. Connections prefer WebRTC with relay fallback. Each client stores only the visible records it receives; replay and idempotent writes handle reconnects and duplicate events.</p>
+<h2>Implementation</h2><p>React / TypeScript and Tauri provide the desktop interface, with SQLite for local records. Python / LangGraph handles document workflows, while Cloudflare Workers / Durable Objects provide signaling and temporary relay services.</p>
+<h2>Current limits</h2><ul>
+<li>This is an early development build. Protocols and data formats may change, and services require setup.</li>
+<li>Manually revised trial material does not demonstrate automatic generation quality.</li>
+<li>Reports from the historical full-review workflow do not establish the quality of the current simplified default.</li>
+</ul>
+</div></main><footer class="site-footer"><a href="/">FLASHBLANK7</a><a href="#content">↑</a></footer></body></html>

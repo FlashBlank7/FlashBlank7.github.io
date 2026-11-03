@@ -66,10 +66,23 @@ for track in catalog:
     audio = DIST / track['src'].lstrip('/')
     if not audio.is_file() or audio.stat().st_size == 0:
         errors.append(f'Missing audio: {track["id"]}')
-if len(catalog) != 27 or len({track['id'] for track in catalog}) != 27:
-    errors.append('Expected 27 distinct audio recordings')
-if len(documents) != 34:
-    errors.append('Expected 34 published HTML pages')
+expected_titles = {'galaxynoiiro', '灵感', 'Melody', '三人游'}
+if len(catalog) != 7 or len({track['id'] for track in catalog}) != 7 or {t['title'] for t in catalog} != expected_titles:
+    errors.append('Expected only the four selected works and their seven recordings')
+baseline = json.loads((DIST.parent / 'content/baseline-pages.json').read_text(encoding='utf-8'))
+for page in baseline:
+    if not (DIST / page).is_file():
+        errors.append(f'Missing original page: {page}')
+release = json.loads((DIST / 'release.json').read_text(encoding='utf-8'))
+for page in release['pages']:
+    if not (DIST / page).is_file():
+        errors.append(f'Missing generated page: {page}')
+for media in release['media']:
+    if not (DIST / 'assets/uploads' / media).is_file():
+        errors.append(f'Missing published image: {media}')
+for forbidden in ('admin', 'private-content', '.git', '.env', '.dev.vars'):
+    if (DIST / forbidden).exists():
+        errors.append(f'Private/build-only path in publication: {forbidden}')
 if not (DIST / '.nojekyll').is_file():
     errors.append('Missing .nojekyll')
 for path in DIST.rglob('*'):
