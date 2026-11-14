@@ -1,10 +1,10 @@
 export const tracks = [
   {
-    "id": "v68",
-    "title": "galaxynoiiro",
+    "id": "galaxy-no-iro",
+    "title": "ガラシーの色",
     "group": "原创",
-    "version": "VERSION 68",
-    "src": "/assets/galaxynoiiro-v68.mp3",
+    "version": "",
+    "src": "/assets/galaxy-no-iro.mp3",
     "type": "audio/mpeg"
   },
   {

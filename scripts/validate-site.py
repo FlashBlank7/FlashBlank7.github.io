@@ -66,7 +66,7 @@ for track in catalog:
     audio = DIST / track['src'].lstrip('/')
     if not audio.is_file() or audio.stat().st_size == 0:
         errors.append(f'Missing audio: {track["id"]}')
-expected_titles = {'galaxynoiiro', '灵感', 'Melody', '三人游'}
+expected_titles = {'ガラシーの色', '灵感', 'Melody', '三人游'}
 if len(catalog) != 7 or len({track['id'] for track in catalog}) != 7 or {t['title'] for t in catalog} != expected_titles:
     errors.append('Expected only the four selected works and their seven recordings')
 baseline = json.loads((DIST.parent / 'content/baseline-pages.json').read_text(encoding='utf-8'))
