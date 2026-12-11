@@ -1,10 +1,16 @@
 import {languageKey,resolveLanguage,translateText} from './i18n-core.js';
 const textCache=new WeakMap(),attributeCache=new WeakMap();
 const skip='script,style,noscript,textarea,option,[data-original],[translate="no"],[data-language-switcher]';
+const isLanguage=value=>value==='zh'||value==='en';
+function explicitLanguage(){
+  const query=new URL(location.href).searchParams.get('lang');
+  return isLanguage(query)?query:null;
+}
 let saved=null;
 try{saved=localStorage.getItem(languageKey)}catch{}
-let language=resolveLanguage({query:new URL(location.href).searchParams.get('lang'),saved,languages:navigator.languages||[navigator.language]});
-if(new URL(location.href).searchParams.has('lang')){try{localStorage.setItem(languageKey,language)}catch{}}
+const browserLanguages=navigator.languages||[navigator.language];
+let language=resolveLanguage({query:explicitLanguage(),saved,languages:browserLanguages});
+if(explicitLanguage()){try{localStorage.setItem(languageKey,language)}catch{}}
 
 function translateNode(node){
   const current=node.data;
@@ -39,11 +45,12 @@ export function translateTree(root=document){
   visit(root);
 }
 function updateLinks(root=document){
-  const links=root.querySelectorAll?.('a[href]')||[];
+  const links=root.matches?.('a[href]')?[root]:root.querySelectorAll?.('a[href]')||[];
   for(const a of links){
     const raw=a.getAttribute('href');
     if(!raw||raw.startsWith('#'))continue;
-    const url=new URL(raw,location.href);
+    let url;
+    try{url=new URL(raw,location.href)}catch{continue}
     if(url.origin!==location.origin||url.pathname.startsWith('/assets/')||!(/\/$|\.html$/.test(url.pathname)))continue;
     url.searchParams.set('lang',language);
     const href=url.pathname+url.search+url.hash;
@@ -57,17 +64,18 @@ function updateSwitchers(){
   }
 }
 export function setLanguage(next){
-  if(next!=='zh'&&next!=='en')return;
-  language=next;
-  try{localStorage.setItem(languageKey,language)}catch{}
-  const url=new URL(location.href);url.searchParams.set('lang',language);
+  if(!isLanguage(next))return;
+  saved=next;
+  try{localStorage.setItem(languageKey,next)}catch{}
+  const url=new URL(location.href);url.searchParams.set('lang',next);
   try{history.replaceState(history.state,'',url.pathname+url.search+url.hash)}catch{}
-  applyLanguage();
-  dispatchEvent(new CustomEvent('site-languagechange',{detail:{language}}));
+  applyLanguage(next);
 }
-function applyLanguage(){
+function applyLanguage(next){
+  language=next;
   document.documentElement.lang=language==='en'?'en':'zh-CN';
   translateTree();updateLinks();updateSwitchers();
+  dispatchEvent(new CustomEvent('site-languagechange',{detail:{language}}));
 }
 function switcher(){
   const group=document.createElement('div');group.className='language-switcher';group.dataset.languageSwitcher='';group.setAttribute('role','group');
@@ -80,7 +88,7 @@ const header=document.querySelector('.top-controls')||document.querySelector('.s
 if(header)header.append(switcher());
 const dialogTop=document.querySelector('.dialog-top');
 if(dialogTop)dialogTop.insertBefore(switcher(),document.getElementById('close'));
-applyLanguage();
+applyLanguage(language);
 
 // Translate new panels and live status messages in place; never rebuild controls,
 // restart the animation, change an audio source, or replace manuscript nodes.
@@ -88,9 +96,20 @@ const observer=new MutationObserver(records=>{
   const roots=new Set();
   for(const record of records){
     if(record.type==='childList')record.addedNodes.forEach(node=>{if(node.nodeType===1||node.nodeType===3)roots.add(node)});
+    else if(record.attributeName==='href')updateLinks(record.target);
     else roots.add(record.target);
   }
   for(const root of roots){if(!root.isConnected)continue;translateTree(root);if(root.nodeType===1)updateLinks(root);}
 });
-observer.observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-label','title','placeholder']});
-addEventListener('storage',event=>{if(event.key===languageKey&&(event.newValue==='zh'||event.newValue==='en')){language=event.newValue;applyLanguage();}});
+observer.observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-label','title','placeholder','href']});
+addEventListener('storage',event=>{
+  if((event.key!==languageKey&&event.key!==null)||event.storageArea!==localStorage)return;
+  saved=event.newValue;
+  if(explicitLanguage())return;
+  const next=resolveLanguage({saved,languages:browserLanguages});
+  if(next!==language)applyLanguage(next);
+});
+addEventListener('popstate',()=>{
+  const next=resolveLanguage({query:explicitLanguage(),saved,languages:browserLanguages});
+  if(next!==language)applyLanguage(next);
+});

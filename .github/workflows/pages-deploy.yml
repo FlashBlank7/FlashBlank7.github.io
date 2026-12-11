@@ -31,8 +31,11 @@ jobs:
         with:
           fetch-depth: 1
 
+      - name: Build technical blog
+        run: python scripts/build_blog.py
+
       - name: Validate site links and media
-        run: python3 scripts/validate-site.py
+        run: python scripts/validate-site.py
 
       - name: Setup Pages
         id: pages

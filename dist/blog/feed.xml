@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss version="2.0">
+  <channel>
+    <title>FlashBlank7 · 随记 / Journal</title>
+    <link>https://flashblank7.github.io/blog/</link>
+    <description>Notes and devlogs by FlashBlank7.</description>
+    <item>
+      <title>怎么管住 AI 主持人的大嘴巴和假骰子：CoC Room 的剧本切片与检定账本 / Stopping an AI Game Master from Blabbing Spoilers and Faking Dice Rolls</title>
+      <link>https://flashblank7.github.io/blog/2026-12-coc-room-keeper-context-and-dice/</link>
+      <guid isPermaLink="true">https://flashblank7.github.io/blog/2026-12-coc-room-keeper-context-and-dice/</guid>
+      <description>把整本跑团模组直接塞进长上下文，除了每局烧掉八美金，还会收获一个开场五分钟就把幕后黑手顺嘴秃噜出来的 AI。记一下后来怎么拆剧本、隔房间、锁骰子的。 / Dumping a whole RPG campaign book into a long context window burned $8 a session and produced an AI Keeper that casually spoiled its own plot twists. Here is how I put blinders and a dice ledger on it.</description>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+      <category>CoC Room</category>
+      <category>AI Agent</category>
+      <category>LangGraph</category>
+      <category>Context Engineering</category>
+    </item>
+    <item>
+      <title>联机跑团踩坑记：WebRTC 打洞失败以后，我为什么设了条 8 秒认怂线 / Multiplayer TRPG Networking Notes: Why My WebRTC Layer Gives Up After 8 Seconds</title>
+      <link>https://flashblank7.github.io/blog/2026-12-coc-room-webrtc-p2p-relay/</link>
+      <guid isPermaLink="true">https://flashblank7.github.io/blog/2026-12-coc-room-webrtc-p2p-relay/</guid>
+      <description>本机双开秒连的 P2P，一跨网就卡在握手界面干瞪眼。不想每个月掏 TURN 流量费，最后靠现成的 WebSocket 信令通道把断线和私密跑团日志兜住了。 / Direct WebRTC worked instantly between two windows on my laptop and stalled the moment networks got ugly. Here is how an 8-second fallback over Cloudflare Durable Objects saved me from running TURN servers.</description>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+      <category>CoC Room</category>
+      <category>WebRTC</category>
+      <category>Cloudflare</category>
+      <category>Networking</category>
+    </item>
+  </channel>
+</rss>

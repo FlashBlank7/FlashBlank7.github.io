@@ -2,52 +2,73 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090a13">
-  <meta name="description" content="FlashBlank7 的研究与创作世界，由 Lilies 为你开启。">
+  <meta name="description" content="FlashBlank7 的造物、故事与声音，由 Lilies 为你开启。">
   <meta property="og:title" content="FlashBlank7 · Lilies">
-  <meta property="og:description" content="研究、故事与声音，在这里相遇。">
+  <meta property="og:description" content="造物、故事与声音，在这里相遇。">
   <meta property="og:url" content="https://flashblank7.github.io/">
   <title>FlashBlank7 · Lilies</title>
-  <link rel="stylesheet" href="style.css">
-  <script type="module" src="/i18n.js"></script><script type="module" src="opening.js"></script>
-<link rel="stylesheet" href="/i18n.css"><link rel="stylesheet" href="/site-theme.css"><script type="module" src="/site-settings.js"></script></head>
-<body data-phase="intro">
+  <link rel="stylesheet" href="style.css?v=20261211d">
+  <script type="module" src="/i18n.js"></script><script type="module" src="opening.js?v=20261211d"></script>
+  <link rel="stylesheet" href="/i18n.css"><link rel="stylesheet" href="/site-theme.css?v=20261211d"><script type="module" src="/site-settings.js"></script>
+</head>
+<body data-phase="intro" data-view="portal">
   <canvas id="cosmos" aria-hidden="true"></canvas>
   <div class="ambient ambient-one" aria-hidden="true"></div><div class="ambient ambient-two" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
   <header class="masthead">
     <a class="wordmark" href="./" aria-label="FlashBlank7 首页">F<span class="mark">/</span>B<span class="tiny">7</span></a>
-    <span class="masthead-note">A PERSONAL UNIVERSE</span>
     <div class="top-controls">
-      <button id="sound" aria-pressed="false" title="播放原创音乐 v68"><span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="sound-label">开启音乐</span></button>
-      <button id="skip">跳过开场 <span aria-hidden="true">↗</span></button>
+      <button id="sound" type="button" aria-pressed="false" title="播放原创音乐 v68"><span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="sound-label">开启音乐</span></button>
+      <button id="skip" type="button">跳过开场 <span aria-hidden="true">↗</span></button>
     </div>
   </header>
   <main id="main">
-    <div class="encounter" aria-hidden="true">
-      <div class="halo"><div class="halo-inner"></div><span class="orbit-tick tick-a">01</span><span class="orbit-tick tick-b">07</span></div>
-      <div class="portrait-wrap"><img id="lilies" src="assets/lilies.png" width="1162" height="2400" alt="" fetchpriority="high"><div class="portrait-light"></div></div>
-      <div class="platform"></div>
-      <div class="specimen-label"><span class="status-light"></span> LILIES <span class="muted">/ FIRST ENCOUNTER</span></div>
+    <div class="encounter">
+      <div class="halo" aria-hidden="true"><div class="halo-inner"></div><span class="orbit-tick tick-a">01</span><span class="orbit-tick tick-b">07</span></div>
+      <div class="portrait-wrap" aria-hidden="true"><img id="lilies" src="assets/lilies.png" width="1162" height="2400" alt="" fetchpriority="high"><div class="portrait-light"></div></div>
+      <div class="platform" aria-hidden="true"></div>
+      <button class="specimen-label" id="open-lore" type="button" aria-haspopup="dialog" aria-controls="detail"><span class="status-light" aria-hidden="true"></span><span data-copy-zh="LILIES / 档案 ↗" data-copy-en="LILIES / DOSSIER ↗" translate="no">LILIES / 档案 ↗</span></button>
     </div>
     <svg class="cord" viewBox="0 0 1440 1000" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="cord-light"><stop stop-color="#b75a72"></stop><stop offset=".5" stop-color="#f4b6bd"></stop><stop offset="1" stop-color="#bb84e9"></stop></linearGradient></defs><path id="thread" d="M720 425 C680 605 1140 860 1280 520 C1400 200 650 60 370 450 C200 680 250 800 530 780"></path></svg>
     <div class="arrival" aria-hidden="true"><span>FIRST ENCOUNTER</span><p>你找到这里了。</p></div>
     <section class="hero" aria-labelledby="site-title">
-      <p class="eyebrow"><span></span> 研究 · 故事 · 声音</p>
+      <p class="eyebrow"><span></span> <b data-copy-zh="造物 · 故事 · 声音" data-copy-en="Code · Stories · Sound" translate="no">造物 · 故事 · 声音</b></p>
       <h1 id="site-title">Flash<br><span>Blank</span><em>7</em><span class="title-dot">.</span></h1>
       <p class="intro-copy"><span data-copy-zh="旅行，求索" data-copy-en="Travel, explore" translate="no">旅行，求索</span></p>
-      <button class="explore" data-panel="all"><span>跟随 Lilies，开始探索</span><span class="arrow" aria-hidden="true">↗</span></button>
+      <button class="explore" id="enter-portal" type="button" aria-expanded="false" aria-controls="directory"><span data-copy-zh="进入" data-copy-en="Enter" translate="no">进入</span><span class="arrow" aria-hidden="true">↗</span></button>
     </section>
-    <nav class="destinations" aria-label="作品入口"><button data-panel="research"><span class="destination-no">01</span><span><strong><span data-copy-zh="研究与项目" data-copy-en="Research &amp; projects" translate="no">研究与项目</span></strong><small>RESEARCH &amp; PROJECTS</small></span><span class="destination-arrow" aria-hidden="true">↗</span></button><button data-panel="fiction"><span class="destination-no">02</span><span><strong><span data-copy-zh="小说与世界" data-copy-en="Stories &amp; worlds" translate="no">小说与世界</span></strong><small>STORIES &amp; WORLDS</small></span><span class="destination-arrow" aria-hidden="true">↗</span></button><button data-panel="music"><span class="destination-no">03</span><span><strong><span data-copy-zh="音乐" data-copy-en="Music" translate="no">音乐</span></strong><small>SOUND &amp; RESONANCE</small></span><span class="destination-arrow" aria-hidden="true">↗</span></button><a class="blog-destination" href="/blog/"><span class="destination-no">04</span><span><strong data-copy-zh="随记" data-copy-en="Journal" translate="no">随记</strong><small>JOURNAL</small></span><span>↗</span></a></nav>
+    <nav class="directory" id="directory" aria-label="作品目录">
+      <a class="directory-row" href="/research/"><span class="directory-no">01</span><strong data-copy-zh="造物与研究" data-copy-en="Projects &amp; Research" translate="no">造物与研究</strong><span class="directory-arrow" aria-hidden="true">↗</span></a>
+      <a class="directory-row" href="/library/"><span class="directory-no">02</span><strong data-copy-zh="故事与世界" data-copy-en="Stories &amp; Worlds" translate="no">故事与世界</strong><span class="directory-arrow" aria-hidden="true">↗</span></a>
+      <a class="directory-row" href="/music/"><span class="directory-no">03</span><strong data-copy-zh="声音" data-copy-en="Music" translate="no">声音</strong><span class="directory-arrow" aria-hidden="true">↗</span></a>
+      <a class="directory-row" href="/blog/"><span class="directory-no">04</span><strong data-copy-zh="随记" data-copy-en="Journal" translate="no">随记</strong><span class="directory-arrow" aria-hidden="true">↗</span></a>
+      <button class="directory-back" id="leave-portal" type="button"><span aria-hidden="true">←</span> <span data-copy-zh="返回" data-copy-en="Back" translate="no">返回</span></button>
+    </nav>
   </main>
   <footer>
-    <div><span class="footer-label">FLASHBLANK7</span><span class="footer-divider">/</span><span>研究 · 故事 · 声音</span></div>
-    <div class="footer-controls"><button id="motion" aria-pressed="false">暂停动效</button><button id="replay">重看相遇 <span aria-hidden="true">↻</span></button></div>
+    <div><span class="footer-label">FLASHBLANK7</span><span class="footer-divider">/</span><span data-copy-zh="造物 · 故事 · 声音" data-copy-en="Code · Stories · Sound" translate="no">造物 · 故事 · 声音</span></div>
+    <div class="footer-controls"><button id="motion" type="button" aria-pressed="false">暂停动效</button><button id="replay" type="button">重看相遇 <span aria-hidden="true">↻</span></button></div>
   </footer>
   <div class="progress" aria-hidden="true"><i></i></div>
   <p id="live-status" class="sr-only" role="status">Lilies 正在为你开启首页。可以跳过开场。</p>
-  <dialog id="detail" aria-labelledby="detail-title"><div class="dialog-inner"><div class="dialog-top"><span id="detail-kicker">EXPLORE</span><button id="close" aria-label="关闭">×</button></div><h2 id="detail-title"></h2><div id="detail-body"></div></div></dialog>
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="dialog-inner">
+      <div class="dialog-top"><span id="detail-kicker" data-copy-zh="2050 · 方舟档案" data-copy-en="2050 · ARK DOSSIER" translate="no">2050 · 方舟档案</span><button id="close" type="button" aria-label="关闭">×</button></div>
+      <h2 id="detail-title" data-copy-zh="关于 Lilies" data-copy-en="About Lilies" translate="no">关于 Lilies</h2>
+      <div id="detail-body">
+        <div class="dossier-copy" lang="zh-CN" translate="no">
+          <p>2050年，生物科技与 AI 极大发展。一种具有和人类相似的药代动力学和生物机构的人造物——<strong>方舟</strong>——出现。使用 AI 作为大脑的它们不完全适用于人类道德，被用于生物医药、人工智能的快速发展与人类生活的改善。</p>
+          <p>一天，某研究者违背方舟的管制条令，私人制造了方舟——正如其他很多的地下生意人一样——或许是为了弥补早年丧女的痛苦，又或许是对新灵感的追求。<strong>Lilies</strong> 就这样诞生了。</p>
+          <p>东窗事发后，Lilies 被研究者托付给了他<strong>最信任（并非）的学生</strong>。作为黑户的 Lilies，正在学生家里为了支付抚养费打理着他的个人网站。</p>
+        </div>
+        <div class="dossier-copy" lang="en" translate="no">
+          <p>By 2050, advances in biotech and AI had given rise to <strong>Arks</strong>—synthetic beings built with human-like pharmacokinetics and biological machinery. Guided by AI minds that sit outside ordinary human morality, they became fixtures in biomedicine, AI research, and daily life.</p>
+          <p>One day, a researcher broke the Ark regulations and built one in secret—much like plenty of underground operators—maybe to numb the grief of losing a daughter years earlier, or maybe just chasing a new spark. That was how <strong>Lilies</strong> was born.</p>
+          <p>When the whole thing blew up, the researcher dumped Lilies on his <strong>most trusted (not really) student</strong>. As an unregistered fugitive hiding out at the student's place, Lilies now runs his personal website to work off her room and board.</p>
+        </div>
+      </div>
+    </div>
+  </dialog>
   <audio id="music-audio" preload="none"></audio>
-  <noscript><div class="noscript">FlashBlank7 — 研究、小说与音乐。开场动画需要 JavaScript。<a href="/research/">研究与项目</a> · <a href="/library/">小说与世界</a> · <a href="/music/">音乐</a></div></noscript>
-
-
+  <noscript><div class="noscript">FlashBlank7 — 造物、小说与音乐。开场动画需要 JavaScript。<a href="/research/">造物与研究</a> · <a href="/library/">故事与世界</a> · <a href="/music/">声音</a> · <a href="/blog/">随记</a></div></noscript>
 </body></html>
