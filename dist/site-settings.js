@@ -1,9 +1,11 @@
+import { initSiteShell } from './site-shell.js';
 let language=document.documentElement.lang==='en'?'en':'zh';
 function copy(){
   language=document.documentElement.lang==='en'?'en':'zh';
   document.querySelectorAll('[data-copy-zh]').forEach(e=>{const text=e.dataset[language==='en'?'copyEn':'copyZh']||e.dataset.copyZh;if(e.textContent!==text)e.textContent=text;});
 }
-copy();addEventListener('site-languagechange',copy);
+copy();addEventListener('site-languagechange',copy);addEventListener('site-pjax-after',copy);
+initSiteShell();
 const observer=new MutationObserver(copy);observer.observe(document.body,{childList:true,subtree:true});
 // Existing opening dialogs keep their music controls and timing; only editable headings change.
 fetch('/site-ui.json').then(r=>r.json()).then(config=>{
