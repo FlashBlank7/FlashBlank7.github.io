@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='utf-8'?>
 <rss version="2.0">
   <channel>
-    <title>FlashBlank7 · 随记 / Journal</title>
+    <title>FlashBlank7 · 博客 / Blog</title>
     <link>https://flashblank7.github.io/blog/</link>
-    <description>Notes and devlogs by FlashBlank7.</description>
+    <description>Technical articles, engineering postmortems, and reflections by FlashBlank7.</description>
     <item>
       <title>怎么管住 AI 主持人的大嘴巴和假骰子：CoC Room 的剧本切片与检定账本 / Stopping an AI Game Master from Blabbing Spoilers and Faking Dice Rolls</title>
       <link>https://flashblank7.github.io/blog/2026-12-coc-room-keeper-context-and-dice/</link>

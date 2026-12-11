@@ -332,7 +332,7 @@ def layout(titles, path, main, *, index=False):
       <a href="/research/">{local("span", "造物与研究", "Projects & Research")}</a>
       <a href="/library/">{local("span", "故事与世界", "Stories & Worlds")}</a>
       <a href="/music/">{local("span", "声音", "Music")}</a>
-      <a href="/blog/"{current}>{local("span", "随记", "Journal")}</a>
+      <a href="/blog/"{current}>{local("span", "博客", "Blog")}</a>
     </nav>
   </header>
   <main id="content">
@@ -405,7 +405,7 @@ def toolbar(posts):
 
 
 def index_page(posts):
-    titles = ("随记", "Journal")
+    titles = ("博客", "Blog")
     groups = {}
     for post in posts:
         groups.setdefault(post.date.year, []).append(post)
@@ -439,13 +439,13 @@ def index_page(posts):
     entries = "\n".join(year_sections) or local("p", "这里还没有公开的文章。", "No posts published yet.")
     empty_hint = local(
         "p",
-        "没有找到匹配的随记，换个关键词或点「全部」看看。",
-        "No matching notes found — try clearing the filter.",
+        "没有找到匹配的文章，换个关键词或点「全部」看看。",
+        "No matching posts found — try clearing the filter.",
         ' id="blog-filter-empty" class="blog-empty-hint" hidden',
     )
     main = f'''    <header class="page-heading">
       {local("h1", *titles)}
-      {local("p", "夜里写代码、踩坑或瞎想时顺手留下的独立随记。不挂在哪个项目底下，想到什么写什么。", "Unbound late-night notes, bug postmortems, and stray thoughts — written whenever something is worth jotting down.", ' class="lede"')}
+      {local("p", "技术文章、工程踩坑记录与阶段性思考。", "Technical articles, engineering postmortems, and deliberate reflections.", ' class="lede"')}
     </header>
 {author_card()}
 {toolbar(posts)}
@@ -463,16 +463,16 @@ def neighbors_nav(older_post, newer_post):
     if older_post:
         items.append(
             f'      <a class="prev-post" href="{older_post.path}">'
-            f'{local("small", "← 更早一篇", "← Older note")}'
+            f'{local("small", "← 更早一篇", "← Older post")}'
             f'{local("strong", *older_post.titles)}</a>'
         )
     if newer_post:
         items.append(
             f'      <a class="next-post" href="{newer_post.path}">'
-            f'{local("small", "更新一篇 →", "Newer note →")}'
+            f'{local("small", "更新一篇 →", "Newer post →")}'
             f'{local("strong", *newer_post.titles)}</a>'
         )
-    return '    <nav class="blog-neighbors" aria-label="相邻随记">\n' + "\n".join(items) + "\n    </nav>"
+    return '    <nav class="blog-neighbors" aria-label="相邻文章">\n' + "\n".join(items) + "\n    </nav>"
 
 
 def post_page(post, *, older_post=None, newer_post=None):
@@ -485,7 +485,7 @@ def post_page(post, *, older_post=None, newer_post=None):
     cover = f'<img class="cover" src="{safe_url(post.cover, image=True)}" alt="">' if post.cover else ""
     neighbors = neighbors_nav(older_post, newer_post)
     neighbors_block = f"\n{neighbors}" if neighbors else ""
-    main = f'''    <a class="blog-back text-link" href="/blog/">{local("span", "← 返回随记", "← Back to the journal")}</a>
+    main = f'''    <a class="blog-back text-link" href="/blog/">{local("span", "← 返回博客", "← Back to blog")}</a>
     <article class="blog-article">
       <header class="page-heading">
         {local("h1", *post.titles)}
@@ -500,9 +500,9 @@ def post_page(post, *, older_post=None, newer_post=None):
 
 def feed(posts):
     channel = ET.SubElement((rss := ET.Element("rss", version="2.0")), "channel")
-    ET.SubElement(channel, "title").text = "FlashBlank7 · 随记 / Journal"
+    ET.SubElement(channel, "title").text = "FlashBlank7 · 博客 / Blog"
     ET.SubElement(channel, "link").text = f"{SITE}/blog/"
-    ET.SubElement(channel, "description").text = "Notes and devlogs by FlashBlank7."
+    ET.SubElement(channel, "description").text = "Technical articles, engineering postmortems, and reflections by FlashBlank7."
     for post in posts:
         item = ET.SubElement(channel, "item")
         href = f"{SITE}{post.path}"
