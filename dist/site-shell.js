@@ -1,4 +1,5 @@
-/* Lightweight PJAX navigation across subpages so audio playback never drops. */
+/* Lightweight PJAX navigation across subpages so curated BGM playback never drops. */
+import { initBgmControl } from './global-player.js';
 const SHELL_KEY = '__fb7ShellInit';
 
 function isSubpagePath(pathname) {
@@ -94,6 +95,7 @@ export function initSiteShell() {
   if (window[SHELL_KEY]) return;
   if (!document.querySelector('.site-nav') || !document.getElementById('content')) return;
   window[SHELL_KEY] = true;
+  initBgmControl();
 
   let activeCleanups = [];
   let navToken = 0;
@@ -106,8 +108,8 @@ export function initSiteShell() {
     if (main.querySelector('#player-toggle') || main.querySelector('.music-card')) {
       const mod = await import('./global-player.js');
       cleanups.push(mod.mountMusicPage());
-    } else if (window.__fb7GlobalPlayer) {
-      window.__fb7GlobalPlayer.syncVisibility();
+    } else {
+      initBgmControl();
     }
 
     if (document.body.classList.contains('blog-page') || document.getElementById('blog-cosmos') || main.querySelector('.blog-article')) {
