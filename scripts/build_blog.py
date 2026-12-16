@@ -354,7 +354,7 @@ def author_card():
       </div>
       <div>
         <h2>FlashBlank7</h2>
-        {local("p", "兴趣使然的16岁jk", "Just a 16-year-old JK doing this for fun.")}
+        {local("p", "兴趣使然的16岁jk", "Just a guy who builds things for fun.")}
         <div class="author-links">
           <a href="https://github.com/FlashBlank7">GitHub ↗</a>
           <a href="https://space.bilibili.com/157440443">Bilibili ↗</a>
