@@ -83,7 +83,7 @@ export function mountEdition(main,signal) {
 }
 
 async function prepareTranslation(article, note, t, lang, signal) {
-  if(!globalThis.Translator?.availability){put(note,t.unavailable);return;}
+  if(!globalThis.Translator?.availability){note.textContent=t.unavailable;return;}
   let options;
   for (const sourceLanguage of ['zh-Hans','zh']) {
     const pair={sourceLanguage,targetLanguage:lang};
@@ -91,14 +91,14 @@ async function prepareTranslation(article, note, t, lang, signal) {
     if(signal.aborted)return;
     if(status!=='unavailable'){options=pair; break;}
   }
-  if(!options){put(note,t.unavailable);return;}
-  put(note,t.machine);
+  if(!options){note.textContent=t.unavailable;return;}
+  note.textContent=t.machine;
   const button=document.createElement('button');
   button.type='button';
   button.textContent=t.button;
   note.append(document.createElement('br'),button);
   button.addEventListener('click',async()=>{
-    put(note,t.busy);
+    note.textContent=t.busy;
     let translator;
     try {
       translator=await Translator.create({...options,signal});
@@ -117,9 +117,9 @@ async function prepareTranslation(article, note, t, lang, signal) {
       signal.throwIfAborted();
       article.lang=lang;
       article.replaceChildren(...translated.childNodes);
-      put(note,t.done);
+      note.textContent=t.done;
     } catch {
-      if(!signal.aborted) put(note,t.unavailable);
+      if(!signal.aborted) note.textContent=t.unavailable;
     } finally { translator?.destroy(); }
   },{signal});
 }

@@ -1,4 +1,4 @@
-import { mountEdition } from './library/kaleidoscope/edition.js';
+import { mountEdition } from './library/kaleidoscope/edition.js?v=2';
 
 const storage = {
   get(key) { try { return localStorage.getItem(key); } catch { return null; } },
