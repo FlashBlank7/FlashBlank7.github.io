@@ -1,4 +1,4 @@
-import { mountEdition } from './library/kaleidoscope/edition.js?v=2';
+import { mountEdition } from './library/kaleidoscope/edition.js?v=3';
 
 const storage = {
   get(key) { try { return localStorage.getItem(key); } catch { return null; } },
@@ -13,7 +13,7 @@ export function mountContentPage() {
 
   const ac = new AbortController();
   const { signal } = ac;
-  if (main.querySelector('.book-editions')) mountEdition(main, signal);
+  if (main.querySelector('.book-editions')) mountEdition(main);
   const wideLayout = matchMedia('(min-width:901px)');
   const arrangeTOC = () => main.querySelectorAll('.toc details').forEach((d) => { d.open = wideLayout.matches; });
   arrangeTOC();
