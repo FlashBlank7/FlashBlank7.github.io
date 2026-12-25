@@ -5,6 +5,18 @@
     <link>https://flashblank7.github.io/blog/</link>
     <description>Technical articles, engineering postmortems, and reflections by FlashBlank7.</description>
     <item>
+      <title>2500 个绿灯单测依然满屏 Bug？我们在全栈 TRPG 引擎里实测出的多智能体工程与除错范式 / 2,500 Green Unit Tests and Still Broken: A Multi-Agent Verification Paradigm from Building a Full-Stack TRPG Engine</title>
+      <link>https://flashblank7.github.io/blog/2026-12-coc-room-multi-agent-verification-paradigm/</link>
+      <guid isPermaLink="true">https://flashblank7.github.io/blog/2026-12-coc-room-multi-agent-verification-paradigm/</guid>
+      <description>当大模型写代码的速度提升十倍后，软件工程真正的瓶颈变成了「闭门造车的产品假想」与「跨模块接缝处的静默断裂」。本文复盘我们在跨 Python、Rust、TypeScript 与 React 的联机跑团工具 CoC Room 中，通过真实对照实验打磨出的一套高信噪比工程范式。 / When LLMs write code ten times faster, the real bottleneck shifts to hallucinated product ergonomics and silent seam failures across untouched neighbors. Here is the five-stage multi-agent engineering workflow we distilled while building CoC Room.</description>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <category>CoC Room</category>
+      <category>Multi-Agent</category>
+      <category>Software Architecture</category>
+      <category>Testing</category>
+      <category>UX Design</category>
+    </item>
+    <item>
       <title>怎么管住 AI 主持人的大嘴巴和假骰子：CoC Room 的剧本切片与检定账本 / Stopping an AI Game Master from Blabbing Spoilers and Faking Dice Rolls</title>
       <link>https://flashblank7.github.io/blog/2026-12-coc-room-keeper-context-and-dice/</link>
       <guid isPermaLink="true">https://flashblank7.github.io/blog/2026-12-coc-room-keeper-context-and-dice/</guid>
