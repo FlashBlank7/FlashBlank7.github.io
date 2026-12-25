@@ -118,7 +118,7 @@ export function initSiteShell() {
       if (mod.mountBlogPage) cleanups.push(mod.mountBlogPage());
     }
 
-    if (main.querySelector('.novel') || main.querySelector('.toc details') || main.querySelector('.resume-reading')) {
+    if (main.querySelector('.novel, .toc details, .resume-reading, .book-editions')) {
       const mod = await import('./content.js');
       if (mod.mountContentPage) cleanups.push(mod.mountContentPage());
     } else {

@@ -1,0 +1,17 @@
+.book-editions {display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:22px; font-size:13px; color:var(--muted)}
+.book-editions a {border:1px solid var(--line); padding:8px 14px; line-height:1.5; border-radius:22px}
+.book-editions a[aria-current], .book-editions a:hover {color:var(--text); border-color:var(--accent)}
+.edition-note {font-size:14px; line-height:1.85; color:var(--muted); margin:14px 0 0; max-width:60ch}
+.edition-note button {font:inherit; border:1px solid var(--line); background:transparent; color:var(--text); padding:6px 12px; margin-top:10px; cursor:pointer}
+.novel[data-book="kaleidoscope"] {line-height:2; line-break:strict; overflow-wrap:anywhere}
+.novel[data-book="kaleidoscope"] p {margin:0 0 .76em; white-space:normal; text-align:start}
+.novel[data-book="kaleidoscope"] .scene-break {text-align:center; text-indent:0; color:var(--muted); font-size:.72em; margin:2.6em auto; letter-spacing:.4em}
+.novel[data-book="kaleidoscope"] .scene-break::before,.novel[data-book="kaleidoscope"] .scene-break::after {content:"◇"; margin:0 .38em}
+.novel[data-book="kaleidoscope"]:lang(en) {font-family:Georgia,serif; line-height:1.8}
+.novel[data-book="kaleidoscope"]:lang(en) p {text-indent:0}
+.novel[data-book="kaleidoscope"]:lang(ja) {font-family:"Yu Mincho","Hiragino Mincho ProN",serif}
+.novel[data-book="kaleidoscope"]:lang(ja) p {text-indent:1em}
+.novel .book-plate {margin:clamp(24px,5vw,54px) 0; text-align:center; scroll-margin-top:80px}
+.novel .book-plate a {display:block; cursor:zoom-in}
+.novel .book-plate img {display:block; width:auto; max-width:100%; height:auto; max-height:88vh; margin:0 auto; object-fit:contain}
+@media(max-width:600px){.book-editions a{padding:7px 11px}.novel[data-book="kaleidoscope"]{line-height:1.92}}

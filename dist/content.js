@@ -1,3 +1,5 @@
+import { mountEdition } from './library/kaleidoscope/edition.js';
+
 const storage = {
   get(key) { try { return localStorage.getItem(key); } catch { return null; } },
   set(key, value) { try { localStorage.setItem(key, value); } catch {} },
@@ -11,6 +13,7 @@ export function mountContentPage() {
 
   const ac = new AbortController();
   const { signal } = ac;
+  if (main.querySelector('.book-editions')) mountEdition(main, signal);
   const wideLayout = matchMedia('(min-width:901px)');
   const arrangeTOC = () => main.querySelectorAll('.toc details').forEach((d) => { d.open = wideLayout.matches; });
   arrangeTOC();
@@ -19,7 +22,7 @@ export function mountContentPage() {
   const article = main.querySelector('.novel');
   if (article) {
     const book = article.dataset.book;
-    const key = `fb7-reading:${book}`;
+    const key = `fb7-reading:${book}` + (main.dataset.edition ? ':' + main.dataset.edition : '');
     let fontSize = Math.max(15, Math.min(24, Number(storage.get('fb7-font-size')) || 18));
     let light = storage.get('fb7-reading-theme') === 'light';
     const theme = document.getElementById('reading-theme');
@@ -27,7 +30,9 @@ export function mountContentPage() {
       document.documentElement.style.setProperty('--read-size', fontSize + 'px');
       document.body.dataset.readingTheme = light ? 'light' : 'dark';
       if (theme) {
-        theme.textContent = light ? '深色阅读' : '浅色阅读';
+        const labels = {ja:['ライト','ダーク'],en:['Light','Dark']}[main.dataset.edition];
+        if (labels) theme.translate = false;
+        theme.textContent = labels ? labels[Number(light)] : light ? '深色阅读' : '浅色阅读';
         theme.setAttribute('aria-pressed', String(light));
       }
     };
@@ -78,10 +83,11 @@ export function mountContentPage() {
 
   main.querySelectorAll('.resume-reading').forEach((a) => {
     try {
-      const saved = JSON.parse(storage.get(`fb7-reading:${a.dataset.book}`));
+      const saved = JSON.parse(storage.get(`fb7-reading:${a.dataset.book}` + (main.dataset.edition ? ':' + main.dataset.edition : '')));
       if (saved?.path?.startsWith(`/library/${a.dataset.book}/`) && /^\/library\/[a-z0-9-]+\/[a-z0-9-]+(?:\.html)?$/.test(saved.path)) {
-        a.href = saved.path + '#resume';
-        a.textContent = `继续阅读 · ${saved.title}`;
+        a.href = saved.path + (main.dataset.edition ? '?edition=' + main.dataset.edition : '') + '#resume';
+        const prefix = {en:'Continue reading', ja:'続きを読む'}[main.dataset.edition] || '继续阅读';
+        a.textContent = `${prefix} · ${saved.title}`;
         a.hidden = false;
       }
     } catch {}
